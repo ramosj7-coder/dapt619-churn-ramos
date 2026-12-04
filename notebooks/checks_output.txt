@@ -1,0 +1,168 @@
+
+## 1. Numeric ranges
+shape: (9, 5)
+┌────────────┬───────────┬───────────────────┬─────────────────────┬───────────────────┐
+│ statistic  ┆ age_num   ┆ tenure_months_num ┆ monthly_charges_num ┆ total_charges_num │
+│ ---        ┆ ---       ┆ ---               ┆ ---                 ┆ ---               │
+│ str        ┆ f64       ┆ f64               ┆ f64                 ┆ f64               │
+╞════════════╪═══════════╪═══════════════════╪═════════════════════╪═══════════════════╡
+│ count      ┆ 3020.0    ┆ 3020.0            ┆ 3020.0              ┆ 2978.0            │
+│ null_count ┆ 0.0       ┆ 0.0               ┆ 0.0                 ┆ 42.0              │
+│ mean       ┆ 48.415563 ┆ 35.705298         ┆ 68.261305           ┆ 2483.835379       │
+│ std        ┆ 18.985948 ┆ 21.189829         ┆ 24.378674           ┆ 1741.358065       │
+│ min        ┆ 0.0       ┆ 0.0               ┆ -109.26             ┆ 19.53             │
+│ 25%        ┆ 32.0      ┆ 18.0              ┆ 51.13               ┆ 1009.09           │
+│ 50%        ┆ 49.0      ┆ 35.0              ┆ 70.43               ┆ 2171.07           │
+│ 75%        ┆ 65.0      ┆ 54.0              ┆ 87.37               ┆ 3696.27           │
+│ max        ┆ 80.0      ┆ 72.0              ┆ 133.38              ┆ 8114.63           │
+└────────────┴───────────┴───────────────────┴─────────────────────┴───────────────────┘
+
+## 2. Values that won't convert to numbers
+age 0 []
+tenure_months 0 []
+monthly_charges 0 []
+total_charges 0 []
+
+## 3. Duplicate IDs: exact copies or conflicting?
+rows sharing an id: 40 | exact duplicate rows: 40
+shape: (8, 15)
+┌─────────────┬─────┬────────┬───────────────┬────────────────┬────────────────┬───────────────────┬──────────────────┬───────────────┬─────────────────────┬─────────────────────┬─────────────────┬───────────────┬─────────────────────┬───────┐
+│ customer_id ┆ age ┆ gender ┆ tenure_months ┆ contract_type  ┆ payment_method ┆ paperless_billing ┆ internet_service ┆ phone_service ┆ online_security     ┆ tech_support        ┆ monthly_charges ┆ total_charges ┆ cancellation_reason ┆ churn │
+│ ---         ┆ --- ┆ ---    ┆ ---           ┆ ---            ┆ ---            ┆ ---               ┆ ---              ┆ ---           ┆ ---                 ┆ ---                 ┆ ---             ┆ ---           ┆ ---                 ┆ ---   │
+│ str         ┆ str ┆ str    ┆ str           ┆ str            ┆ str            ┆ str               ┆ str              ┆ str           ┆ str                 ┆ str                 ┆ str             ┆ str           ┆ str                 ┆ str   │
+╞═════════════╪═════╪════════╪═══════════════╪════════════════╪════════════════╪═══════════════════╪══════════════════╪═══════════════╪═════════════════════╪═════════════════════╪═════════════════╪═══════════════╪═════════════════════╪═══════╡
+│ CUST_00058  ┆ 56  ┆ Male   ┆ 56            ┆ Month-to-month ┆ Credit card    ┆ Yes               ┆ No               ┆ Yes           ┆ No internet service ┆ No internet service ┆ 48.7            ┆ 2835.86       ┆ null                ┆ 0     │
+│ CUST_00058  ┆ 56  ┆ Male   ┆ 56            ┆ Month-to-month ┆ Credit card    ┆ Yes               ┆ No               ┆ Yes           ┆ No internet service ┆ No internet service ┆ 48.7            ┆ 2835.86       ┆ null                ┆ 0     │
+│ CUST_00104  ┆ 48  ┆ Female ┆ 48            ┆ Two year       ┆ Credit card    ┆ Yes               ┆ Fiber optic      ┆ Yes           ┆ No                  ┆ No                  ┆ 74.73           ┆ 3569.74       ┆ null                ┆ 0     │
+│ CUST_00104  ┆ 48  ┆ Female ┆ 48            ┆ Two year       ┆ Credit card    ┆ Yes               ┆ Fiber optic      ┆ Yes           ┆ No                  ┆ No                  ┆ 74.73           ┆ 3569.74       ┆ null                ┆ 0     │
+│ CUST_00507  ┆ 52  ┆ Female ┆ 39            ┆ Month-to-month ┆ Bank transfer  ┆ No                ┆ DSL              ┆ Yes           ┆ No                  ┆ No                  ┆ 85.41           ┆ 3512.14       ┆ Poor service        ┆ 1     │
+│ CUST_00507  ┆ 52  ┆ Female ┆ 39            ┆ Month-to-month ┆ Bank transfer  ┆ No                ┆ DSL              ┆ Yes           ┆ No                  ┆ No                  ┆ 85.41           ┆ 3512.14       ┆ Poor service        ┆ 1     │
+│ CUST_00519  ┆ 48  ┆ Male   ┆ 67            ┆ Month-to-month ┆ Credit card    ┆ No                ┆ Fiber optic      ┆ Yes           ┆ No                  ┆ No                  ┆ 106.18          ┆ 6774.91       ┆ Poor service        ┆ 1     │
+│ CUST_00519  ┆ 48  ┆ Male   ┆ 67            ┆ Month-to-month ┆ Credit card    ┆ No                ┆ Fiber optic      ┆ Yes           ┆ No                  ┆ No                  ┆ 106.18          ┆ 6774.91       ┆ Poor service        ┆ 1     │
+└─────────────┴─────┴────────┴───────────────┴────────────────┴────────────────┴───────────────────┴──────────────────┴───────────────┴─────────────────────┴─────────────────────┴─────────────────┴───────────────┴─────────────────────┴───────┘
+
+## 4. Ages outside 18-100
+shape: (35, 2)
+┌─────────────┬─────┐
+│ customer_id ┆ age │
+│ ---         ┆ --- │
+│ str         ┆ str │
+╞═════════════╪═════╡
+│ CUST_01165  ┆ 0   │
+│ CUST_00314  ┆ 0   │
+│ CUST_02551  ┆ 0   │
+│ CUST_02857  ┆ 0   │
+│ CUST_01211  ┆ 0   │
+│ CUST_01037  ┆ 0   │
+│ CUST_02148  ┆ 0   │
+│ CUST_00227  ┆ 0   │
+│ CUST_00478  ┆ 0   │
+│ CUST_00316  ┆ 0   │
+│ CUST_01730  ┆ 0   │
+│ CUST_00903  ┆ 0   │
+│ CUST_01201  ┆ 0   │
+│ CUST_02438  ┆ 0   │
+│ CUST_00494  ┆ 0   │
+│ …           ┆ …   │
+│ CUST_02535  ┆ 0   │
+│ CUST_02833  ┆ 0   │
+│ CUST_00495  ┆ 0   │
+│ CUST_02603  ┆ 0   │
+│ CUST_02673  ┆ 0   │
+│ CUST_01977  ┆ 0   │
+│ CUST_02777  ┆ 0   │
+│ CUST_02260  ┆ 0   │
+│ CUST_02258  ┆ 0   │
+│ CUST_02882  ┆ 0   │
+│ CUST_01588  ┆ 0   │
+│ CUST_00820  ┆ 0   │
+│ CUST_00611  ┆ 0   │
+│ CUST_00367  ┆ 0   │
+│ CUST_00122  ┆ 0   │
+└─────────────┴─────┘
+
+## 5. Monthly charges <= 0
+shape: (4, 3)
+┌─────────────┬─────────────────┬───────────────┐
+│ customer_id ┆ monthly_charges ┆ tenure_months │
+│ ---         ┆ ---             ┆ ---           │
+│ str         ┆ str             ┆ str           │
+╞═════════════╪═════════════════╪═══════════════╡
+│ CUST_02788  ┆ -67.09          ┆ 72            │
+│ CUST_02526  ┆ -98.26          ┆ 26            │
+│ CUST_02587  ┆ -25.08          ┆ 67            │
+│ CUST_00341  ┆ -109.26         ┆ 61            │
+└─────────────┴─────────────────┴───────────────┘
+
+## 6. Exact label spellings (repr shows hidden spaces)
+contract_type ["'Two year'", "'One year'", "'Month-to-month'", "'month-to-month'"]
+payment_method ["'Electronic check '", "'Mailed check'", "'Electronic check'", "'Bank transfer'", "'Credit card'"]
+
+## 7. Missing total_charges: what tenure?
+shape: (1, 2)
+┌───────────────┬─────┐
+│ tenure_months ┆ len │
+│ ---           ┆ --- │
+│ str           ┆ u32 │
+╞═══════════════╪═════╡
+│ 0             ┆ 42  │
+└───────────────┴─────┘
+rows with tenure 0: 42
+
+## 8. The 18.5 spike: who has it?
+shape: (2, 3)
+┌──────────────────┬───────────────┬─────┐
+│ internet_service ┆ phone_service ┆ len │
+│ ---              ┆ ---           ┆ --- │
+│ str              ┆ str           ┆ u32 │
+╞══════════════════╪═══════════════╪═════╡
+│ No               ┆ No            ┆ 19  │
+│ No               ┆ Yes           ┆ 44  │
+└──────────────────┴───────────────┴─────┘
+shape: (10, 5)
+┌─────────────┬───────────────┬──────────────────┬───────────────┬───────┐
+│ customer_id ┆ tenure_months ┆ internet_service ┆ total_charges ┆ churn │
+│ ---         ┆ ---           ┆ ---              ┆ ---           ┆ ---   │
+│ str         ┆ str           ┆ str              ┆ str           ┆ str   │
+╞═════════════╪═══════════════╪══════════════════╪═══════════════╪═══════╡
+│ CUST_02437  ┆ 55            ┆ No               ┆ 1049.48       ┆ 0     │
+│ CUST_01774  ┆ 5             ┆ No               ┆ 92.21         ┆ 0     │
+│ CUST_02206  ┆ 51            ┆ No               ┆ 928.49        ┆ 0     │
+│ CUST_02216  ┆ 5             ┆ No               ┆ 89.51         ┆ 0     │
+│ CUST_02901  ┆ 4             ┆ No               ┆ 75.9          ┆ 1     │
+│ CUST_01071  ┆ 39            ┆ No               ┆ 737.49        ┆ 0     │
+│ CUST_02048  ┆ 4             ┆ No               ┆ 69.22         ┆ 1     │
+│ CUST_02551  ┆ 59            ┆ No               ┆ 1016.5        ┆ 0     │
+│ CUST_01328  ┆ 52            ┆ No               ┆ 951.48        ┆ 0     │
+│ CUST_00448  ┆ 22            ┆ No               ┆ 417.18        ┆ 0     │
+└─────────────┴───────────────┴──────────────────┴───────────────┴───────┘
+
+## 9. total_charges vs tenure x monthly
+shape: (9, 2)
+┌────────────┬───────────┐
+│ statistic  ┆ value     │
+│ ---        ┆ ---       │
+│ str        ┆ f64       │
+╞════════════╪═══════════╡
+│ count      ┆ 2978.0    │
+│ null_count ┆ 0.0       │
+│ mean       ┆ 0.996897  │
+│ std        ┆ 0.087693  │
+│ min        ┆ -1.051214 │
+│ 25%        ┆ 0.959363  │
+│ 50%        ┆ 0.999466  │
+│ 75%        ┆ 1.039972  │
+│ max        ┆ 1.079964  │
+└────────────┴───────────┘
+ratio outside 0.5-1.5: 4
+
+## 10. cancellation_reason vs churn
+shape: (2, 3)
+┌───────┬────────────────┬──────┐
+│ churn ┆ reason_missing ┆ len  │
+│ ---   ┆ ---            ┆ ---  │
+│ str   ┆ bool           ┆ u32  │
+╞═══════╪════════════════╪══════╡
+│ 1     ┆ false          ┆ 877  │
+│ 0     ┆ true           ┆ 2143 │
+└───────┴────────────────┴──────┘

@@ -1,6 +1,6 @@
 """What should the raw data look like? Run from the repo root:  pytest -v tests/test_raw_data.py"""
-import pytest
-from cleaning import load_raw
+import pytest                                                                                         
+from cleaning import load_raw                   
 
 
 @pytest.fixture(scope="module")
