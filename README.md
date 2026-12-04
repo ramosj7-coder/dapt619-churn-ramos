@@ -1,4 +1,4 @@
-# Customer churn: <Jorge>
+# Customer churn: Jorge Ramos
 
 DAPT 619 · Fall 2026 homework. Instructions: `class-material/HW_instructions.md` in the course repo.
 
