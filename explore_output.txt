@@ -1,0 +1,57 @@
+Q1: Churn rate by contract type
+shape: (3, 3)
+┌────────────────┬───────────┬────────────┐
+│ contract_type  ┆ customers ┆ churn_rate │
+│ ---            ┆ ---       ┆ ---        │
+│ str            ┆ u32       ┆ f64        │
+╞════════════════╪═══════════╪════════════╡
+│ Month-to-month ┆ 1638      ┆ 0.439      │
+│ One year       ┆ 742       ┆ 0.148      │
+│ Two year       ┆ 620       ┆ 0.069      │
+└────────────────┴───────────┴────────────┘
+
+Q2: Cancellation reasons among churners, by contract type
+shape: (15, 4)
+┌────────────────┬─────────────────────┬──────────┬─────────────────────────┐
+│ contract_type  ┆ cancellation_reason ┆ churners ┆ share_of_contract_churn │
+│ ---            ┆ ---                 ┆ ---      ┆ ---                     │
+│ str            ┆ str                 ┆ u32      ┆ f64                     │
+╞════════════════╪═════════════════════╪══════════╪═════════════════════════╡
+│ Month-to-month ┆ Moved               ┆ 161      ┆ 0.224                   │
+│ Month-to-month ┆ Other               ┆ 153      ┆ 0.213                   │
+│ Month-to-month ┆ Poor service        ┆ 142      ┆ 0.197                   │
+│ Month-to-month ┆ Price               ┆ 134      ┆ 0.186                   │
+│ Month-to-month ┆ Competitor offer    ┆ 129      ┆ 0.179                   │
+│ One year       ┆ Price               ┆ 27       ┆ 0.245                   │
+│ One year       ┆ Poor service        ┆ 24       ┆ 0.218                   │
+│ One year       ┆ Other               ┆ 21       ┆ 0.191                   │
+│ One year       ┆ Competitor offer    ┆ 20       ┆ 0.182                   │
+│ One year       ┆ Moved               ┆ 18       ┆ 0.164                   │
+│ Two year       ┆ Other               ┆ 12       ┆ 0.279                   │
+│ Two year       ┆ Poor service        ┆ 10       ┆ 0.233                   │
+│ Two year       ┆ Competitor offer    ┆ 9        ┆ 0.209                   │
+│ Two year       ┆ Price               ┆ 7        ┆ 0.163                   │
+│ Two year       ┆ Moved               ┆ 5        ┆ 0.116                   │
+└────────────────┴─────────────────────┴──────────┴─────────────────────────┘
+
+Lazy query plan (.explain()):
+AGGREGATE[maintain_order: false]
+  [len().alias("customers"), col("churn").mean().round().alias("first_year_churn_rate")] BY [col("contract_type")]
+  FROM
+  simple π 2/2 ["contract_type", "churn"]
+    Csv SCAN [data/clean/churn_clean.csv]
+    PROJECT 3/15 COLUMNS
+    SELECTION: col("tenure_months") <= 12.0
+    ESTIMATED ROWS: 2479
+
+Lazy query result:
+shape: (3, 3)
+┌────────────────┬───────────┬───────────────────────┐
+│ contract_type  ┆ customers ┆ first_year_churn_rate │
+│ ---            ┆ ---       ┆ ---                   │
+│ str            ┆ u32       ┆ f64                   │
+╞════════════════╪═══════════╪═══════════════════════╡
+│ Month-to-month ┆ 308       ┆ 0.688                 │
+│ One year       ┆ 136       ┆ 0.368                 │
+│ Two year       ┆ 103       ┆ 0.165                 │
+└────────────────┴───────────┴───────────────────────┘
