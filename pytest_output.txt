@@ -1,0 +1,139 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Jorge\miniconda3\envs\churn\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Jorge\Documents\dapt619-churn-ramos
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_cleaning.py::test_exact_duplicates_removed PASSED             [  5%]
+tests/test_cleaning.py::test_labels_normalized PASSED                    [ 10%]
+tests/test_cleaning.py::test_negative_charge_made_positive PASSED        [ 15%]
+tests/test_cleaning.py::test_age_zero_becomes_null PASSED                [ 20%]
+tests/test_cleaning.py::test_new_customer_total_filled_with_zero PASSED  [ 25%]
+tests/test_raw_data.py::test_churn_is_binary PASSED                      [ 30%]
+tests/test_raw_data.py::test_customer_id_unique FAILED                   [ 35%]
+tests/test_raw_data.py::test_age_plausible FAILED                        [ 40%]
+tests/test_raw_data.py::test_tenure_in_range PASSED                      [ 45%]
+tests/test_raw_data.py::test_monthly_charges_positive FAILED             [ 50%]
+tests/test_raw_data.py::test_total_charges_present FAILED                [ 55%]
+tests/test_raw_data.py::test_category_labels[contract_type-allowed0] FAILED [ 60%]
+tests/test_raw_data.py::test_category_labels[payment_method-allowed1] FAILED [ 65%]
+tests/test_raw_data.py::test_category_labels[gender-allowed2] PASSED     [ 70%]
+tests/test_raw_data.py::test_category_labels[internet_service-allowed3] PASSED [ 75%]
+tests/test_raw_data.py::test_category_labels[paperless_billing-allowed4] PASSED [ 80%]
+tests/test_raw_data.py::test_category_labels[phone_service-allowed5] PASSED [ 85%]
+tests/test_raw_data.py::test_category_labels[online_security-allowed6] PASSED [ 90%]
+tests/test_raw_data.py::test_category_labels[tech_support-allowed7] PASSED [ 95%]
+tests/test_raw_data.py::test_total_charges_match_billing_history FAILED  [100%]
+
+================================== FAILURES ===================================
+___________________________ test_customer_id_unique ___________________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+
+    def test_customer_id_unique(raw):
+        n = raw["customer_id"].is_duplicated().sum()
+>       assert n == 0, f"{n} rows share a customer_id"
+E       AssertionError: 40 rows share a customer_id
+E       assert 40 == 0
+
+tests\test_raw_data.py:20: AssertionError
+_____________________________ test_age_plausible ______________________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+
+    def test_age_plausible(raw):
+        bad = raw.filter(~pl.col("age").is_between(18, 100))
+>       assert bad.height == 0, f"{bad.height} rows have age outside 18-100: {bad['age'].unique().to_list()}"
+E       AssertionError: 35 rows have age outside 18-100: [0]
+E       assert 35 == 0
+E        +  where 35 = shape: (35, 15)\n┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────┐\n│ customer_id ┆ age ┆ gender ┆ tenure_month ┆ … ┆ monthly_char ┆ total_charg ┆ cancellatio ┆ churn │\n│ ---         ┆ --- ┆ ---    ┆ s            ┆   ┆ ges          ┆ es          ┆ n_reason    ┆ ---   │\n│ str         ┆ i64 ┆ str    ┆ ---          ┆   ┆ ---          ┆ ---         ┆ ---         ┆ i64   │\n│             ┆     ┆        ┆ i64          ┆   ┆ f64          ┆ f64         ┆ str         ┆       │\n╞═════════════╪═════╪════════╪══════════════╪═══╪══════════════╪═════════════╪═════════════╪═══════╡\n│ CUST_01165  ┆ 0   ┆ Female ┆ 27           ┆ … ┆ 109.67       ┆ 2803.63     ┆ Poor        ┆ 1     │\n│             ┆     ┆        ┆              ┆   ┆              ┆             ┆ service     ┆       │\n│ CUST_00314  ┆ 0   ┆ Female ┆ 56           ┆ … ┆ 56.66        ┆ 3390.78     ┆ null        ┆ 0     │\n│ CUST_02551  ┆ 0   ┆ Male   ┆ 59           ┆ … ┆ 18.5         ┆ 1016.5      ┆ null        ┆ 0     │\n│ CUST_02857  ┆ 0   ┆ Male   ┆ 59           ┆ … ┆ 34.47        ┆ 1953.89     ┆ null        ┆ 0     │\n│ CUST_01211  ┆ 0   ┆ Female ┆ 0            ┆ … ┆ 49.31        ┆ null        ┆ null        ┆ 0     │\n│ …           ┆ …   ┆ …      ┆ …            ┆ … ┆ …            ┆ …           ┆ …           ┆ …     │\n│ CUST_01588  ┆ 0   ┆ Male   ┆ 20           ┆ … ┆ 51.04        ┆ 1021.58     ┆ null        ┆ 0     │\n│ CUST_00820  ┆ 0   ┆ Male   ┆ 43           ┆ … ┆ 80.71        ┆ 3237.85     ┆ null        ┆ 0     │\n│ CUST_00611  ┆ 0   ┆ Female ┆ 72           ┆ … ┆ 70.28        ┆ 4698.13     ┆ null        ┆ 0     │\n│ CUST_00367  ┆ 0   ┆ Male   ┆ 49           ┆ … ┆ 97.14        ┆ 5134.09     ┆ null        ┆ 0     │\n│ CUST_00122  ┆ 0   ┆ Female ┆ 26           ┆ … ┆ 68.57        ┆ 1839.96     ┆ null        ┆ 0     │\n└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘.height
+
+tests\test_raw_data.py:26: AssertionError
+________________________ test_monthly_charges_positive ________________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+
+    def test_monthly_charges_positive(raw):
+        bad = raw.filter(pl.col("monthly_charges") <= 0)
+>       assert bad.height == 0, f"{bad.height} rows have monthly_charges <= 0"
+E       AssertionError: 4 rows have monthly_charges <= 0
+E       assert 4 == 0
+E        +  where 4 = shape: (4, 15)\n┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────┐\n│ customer_id ┆ age ┆ gender ┆ tenure_month ┆ … ┆ monthly_char ┆ total_charg ┆ cancellatio ┆ churn │\n│ ---         ┆ --- ┆ ---    ┆ s            ┆   ┆ ges          ┆ es          ┆ n_reason    ┆ ---   │\n│ str         ┆ i64 ┆ str    ┆ ---          ┆   ┆ ---          ┆ ---         ┆ ---         ┆ i64   │\n│             ┆     ┆        ┆ i64          ┆   ┆ f64          ┆ f64         ┆ str         ┆       │\n╞═════════════╪═════╪════════╪══════════════╪═══╪══════════════╪═════════════╪═════════════╪═══════╡\n│ CUST_02788  ┆ 64  ┆ Female ┆ 72           ┆ … ┆ -67.09       ┆ 5077.87     ┆ null        ┆ 0     │\n│ CUST_02526  ┆ 52  ┆ Male   ┆ 26           ┆ … ┆ -98.26       ┆ 2596.8      ┆ Moved       ┆ 1     │\n│ CUST_02587  ┆ 30  ┆ Male   ┆ 67           ┆ … ┆ -25.08       ┆ 1765.73     ┆ null        ┆ 0     │\n│ CUST_00341  ┆ 28  ┆ Male   ┆ 61           ┆ … ┆ -109.26      ┆ 6740.15     ┆ null        ┆ 0     │\n└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘.height
+
+tests\test_raw_data.py:37: AssertionError
+_________________________ test_total_charges_present __________________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+
+    def test_total_charges_present(raw):
+        n = raw["total_charges"].null_count()
+>       assert n == 0, f"{n} rows are missing total_charges"
+E       AssertionError: 42 rows are missing total_charges
+E       assert 42 == 0
+
+tests\test_raw_data.py:42: AssertionError
+________________ test_category_labels[contract_type-allowed0] _________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+col = 'contract_type', allowed = {'Month-to-month', 'One year', 'Two year'}
+
+    @pytest.mark.parametrize("col, allowed", EXPECTED.items())
+    def test_category_labels(raw, col, allowed):
+        unexpected = set(raw[col].unique().to_list()) - allowed
+>       assert not unexpected, f"{col} has unexpected labels: {[repr(v) for v in unexpected]}"
+E       AssertionError: contract_type has unexpected labels: ["'month-to-month'"]
+E       assert not {'month-to-month'}
+
+tests\test_raw_data.py:60: AssertionError
+________________ test_category_labels[payment_method-allowed1] ________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+col = 'payment_method'
+allowed = {'Bank transfer', 'Credit card', 'Electronic check', 'Mailed check'}
+
+    @pytest.mark.parametrize("col, allowed", EXPECTED.items())
+    def test_category_labels(raw, col, allowed):
+        unexpected = set(raw[col].unique().to_list()) - allowed
+>       assert not unexpected, f"{col} has unexpected labels: {[repr(v) for v in unexpected]}"
+E       AssertionError: payment_method has unexpected labels: ["'Electronic check '"]
+E       assert not {'Electronic check '}
+
+tests\test_raw_data.py:60: AssertionError
+__________________ test_total_charges_match_billing_history ___________________
+
+raw = shape: (3_020, 15)
+┌─────────────┬─────┬────────┬──────────────┬───┬──────────────┬─────────────┬─────────────┬───────...er       ┆ 1     │
+└─────────────┴─────┴────────┴──────────────┴───┴──────────────┴─────────────┴─────────────┴───────┘
+
+    def test_total_charges_match_billing_history(raw):
+        billed = raw.filter(pl.col("tenure_months") > 0, pl.col("total_charges").is_not_null())
+        ratio = billed["total_charges"] / (billed["tenure_months"] * billed["monthly_charges"])
+        n = (~ratio.is_between(0.5, 1.5)).sum()
+>       assert n == 0, f"{n} rows have total_charges inconsistent with tenure x monthly_charges"
+E       AssertionError: 4 rows have total_charges inconsistent with tenure x monthly_charges
+E       assert 4 == 0
+
+tests\test_raw_data.py:68: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_raw_data.py::test_customer_id_unique - AssertionError: 40 r...
+FAILED tests/test_raw_data.py::test_age_plausible - AssertionError: 35 rows h...
+FAILED tests/test_raw_data.py::test_monthly_charges_positive - AssertionError...
+FAILED tests/test_raw_data.py::test_total_charges_present - AssertionError: 4...
+FAILED tests/test_raw_data.py::test_category_labels[contract_type-allowed0]
+FAILED tests/test_raw_data.py::test_category_labels[payment_method-allowed1]
+FAILED tests/test_raw_data.py::test_total_charges_match_billing_history - Ass...
+======================== 7 failed, 13 passed in 1.50s =========================
