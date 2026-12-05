@@ -1,0 +1,18 @@
+# GitHub Actions: run the cleaning tests on every push.
+# Copy this file to  .github/workflows/tests.yml  in your homework repo.
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # get a copy of the repo
+      - uses: actions/setup-python@v7      # install Python on the runner
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install polars pandas pyarrow pytest
+      - name: Run the cleaning tests
+        run: pytest -v tests/test_cleaning.py
